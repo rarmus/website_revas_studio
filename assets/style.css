@@ -1,0 +1,286 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+    background-color: #14100d;
+    color: #f1e9e0;
+    line-height: 1.6;
+    animation: pageFadeIn 1.2s ease-out forwards;
+}
+
+@keyframes pageFadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+a {
+    color: #e8b26a;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+/* Header & Navigation */
+header {
+    background-color: rgba(20, 16, 13, 0.9);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #2b2420;
+    backdrop-filter: blur(10px);
+    animation: slideDown 1s ease-out;
+}
+@keyframes slideDown {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+}
+
+.page-content {
+    overflow-x: hidden;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+.logo {
+    display: flex;
+    align-items: center;
+}
+.logo-img {
+    height: 64px;
+    width: auto;
+    display: block;
+}
+nav ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 1.5rem;
+}
+nav a.active,
+nav a:hover {
+    color: #d97b4f;
+}
+.lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #211a15;
+    border: 1px solid #35291f;
+    border-radius: 20px;
+    padding: 0.3rem 0.5rem;
+}
+.lang-switch a {
+    padding: 0.2rem 0.6rem;
+    border-radius: 14px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    color: #cbb8a3;
+}
+.lang-switch a.active {
+    background: linear-gradient(45deg, #e8b26a, #d97b4f);
+    color: #14100d;
+}
+.lang-switch a:hover:not(.active) {
+    color: #e8b26a;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 1rem;
+    background: linear-gradient(rgba(20, 16, 13, 0.75), rgba(20, 16, 13, 1)),
+                url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+}
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    animation: zoomIn 1s cubic-bezier(0.25, 1, 0.5, 1) 0.2s backwards;
+}
+.hero p {
+    font-size: 1.5rem;
+    color: #e8b26a;
+    margin-bottom: 2rem;
+    font-style: italic;
+    animation: zoomIn 1s cubic-bezier(0.25, 1, 0.5, 1) 0.4s backwards;
+}
+.hero .btn {
+    animation: zoomIn 1s cubic-bezier(0.25, 1, 0.5, 1) 0.6s backwards;
+}
+
+@keyframes zoomIn {
+    0% { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.btn {
+    background: linear-gradient(45deg, #e8b26a, #d97b4f);
+    color: #14100d;
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(232, 178, 106, 0.3);
+}
+
+/* Page Header (non-hero pages) */
+.page-hero {
+    padding: 9rem 2rem 4rem;
+    text-align: center;
+    background: linear-gradient(rgba(20, 16, 13, 0.85), rgba(20, 16, 13, 1)),
+                url('https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+}
+.page-hero h1 {
+    font-size: 2.6rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+.page-hero p {
+    color: #e8b26a;
+    font-style: italic;
+    font-size: 1.1rem;
+}
+
+/* Sections & Reveal */
+section {
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 3rem;
+    position: relative;
+}
+.section-title::after {
+    content: '';
+    width: 80px;
+    height: 3px;
+    background: #e8b26a;
+    display: block;
+    margin: 0.5rem auto 0;
+}
+
+/* Cards Layout */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+.card {
+    background-color: #211a15;
+    padding: 2rem;
+    border-radius: 10px;
+    border: 1px solid #35291f;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #e8b26a;
+    box-shadow: 0 10px 20px rgba(232, 178, 106, 0.15);
+}
+
+/* Product / Package Cards */
+.product-card {
+    background: linear-gradient(145deg, #211a15, #17120e);
+    border: 1px solid #e8b26a;
+}
+.product-card h3 {
+    color: #e8b26a;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+}
+.specs-list {
+    margin: 1rem 0;
+    padding-left: 1.2rem;
+}
+.specs-list li {
+    margin-bottom: 0.5rem;
+}
+.price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #d97b4f;
+    margin-top: 1rem;
+}
+
+/* Info Box */
+.info-box {
+    background-color: #211a15;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+}
+
+/* Footer */
+footer {
+    background-color: #17120e;
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid #2b2420;
+    margin-top: 4rem;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.2rem; }
+    .hero p { font-size: 1.1rem; }
+    .page-hero h1 { font-size: 1.9rem; }
+    .logo-img { height: 48px; }
+    nav ul li:not(.lang-item) { display: none; }
+}
+
+/* CJK fonts (ZH / JA / KO) */
+:lang(zh-CN), :lang(zh-CN) * { font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif; }
+:lang(ja), :lang(ja) * { font-family: 'Segoe UI', 'Yu Gothic UI', 'Meiryo', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', sans-serif; }
+:lang(ko), :lang(ko) * { font-family: 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', sans-serif; }
+:lang(ko) body { word-break: keep-all; overflow-wrap: break-word; }
+nav a { white-space: nowrap; }
+
+/* Five language buttons on narrow screens */
+@media (max-width: 420px) {
+    .nav-container { padding: 1rem; }
+    .lang-switch { gap: 0.15rem; }
+    .lang-switch a { padding: 0.2rem 0.45rem; }
+}
+
+@media (min-width: 769px) and (max-width: 960px) {
+    :lang(ja) nav ul { gap: 1rem; }
+}
